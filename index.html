@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google - Organize the World's Information</title>
+    <link rel="icon" href="https://www.google.com/favicon.ico" type="image/x-icon">
+    <style>
+        /* Basic Reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f8f8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            padding: 10px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        nav .logo img {
+            height: 40px;
+            vertical-align: middle;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            padding: 5px 0;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #4285F4; /* Google Blue */
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(to right, #4285F4, #A7D1FF); /* Gradient with Google Blue */
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+        }
+
+        .hero h1 {
+            font-size: 2.8em;
+            margin-bottom: 20px;
+            max-width: 800px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            opacity: 0.9;
+            max-width: 700px;
+        }
+
+        .search-mockup {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            max-width: 600px;
+            margin: 30px 0;
+            background-color: #fff;
+            border-radius: 25px;
+            padding: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .search-mockup input {
+            flex-grow: 1;
+            border: none;
+            padding: 12px 20px;
+            font-size: 1em;
+            border-radius: 20px;
+            outline: none;
+            color: #333;
+        }
+
+        .search-mockup button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: background-color 0.3s ease;
+        }
+
+        .search-mockup button:hover {
+            background-color: #f0f0f0;
+        }
+
+        .search-mockup button svg {
+            width: 24px;
+            height: 24px;
+            fill: #4285F4; /* Google Blue */
+            vertical-align: middle;
+        }
+
+        /* Feature Sections */
+        .feature-section {
+            padding: 60px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .feature-section:last-of-type {
+            border-bottom: none;
+        }
+
+        .feature-section .container {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .feature-section .container.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .feature-text {
+            flex: 1;
+        }
+
+        .feature-text h2 {
+            font-size: 2.2em;
+            color: #4285F4; /* Google Blue */
+            margin-bottom: 15px;
+        }
+
+        .feature-text p {
+            font-size: 1.1em;
+            margin-bottom: 25px;
+            color: #555;
+        }
+
+        .feature-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .feature-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .alt-bg {
+            background-color: #eef5ff; /* Light blue background */
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            background-color: #4285F4; /* Google Blue */
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #3367D6; /* Darker Google Blue */
+            transform: translateY(-2px);
+        }
+
+        .primary-btn {
+            background-color: #EA4335; /* Google Red */
+        }
+
+        .primary-btn:hover {
+            background-color: #D50000; /* Darker Google Red */
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background-color: #202124; /* Dark background */
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .cta-section p {
+            font-size: 1.2em;
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: #bbb;
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 0.9em;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #4285F4;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                padding: 10px 20px;
+            }
+
+            nav ul {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 5px 10px;
+            }
+
+            .hero h1 {
+                font-size: 2em;
+            }
+
+            .hero p {
+                font-size: 1em;
+            }
+
+            .search-mockup {
+                flex-direction: column;
+                border-radius: 10px;
+                padding: 10px;
+                max-width: 90%;
+            }
+
+            .search-mockup input {
+                width: 100%;
+                margin-bottom: 10px;
+                padding: 10px 15px;
+                border-radius: 8px;
+            }
+
+            .search-mockup button {
+                width: 100%;
+                padding: 10px;
+                border-radius: 8px;
+                background-color: #f0f0f0;
+            }
+
+            .feature-section .container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .feature-section .container.reverse {
+                flex-direction: column; /* Still column for mobile */
+            }
+
+            .feature-text h2 {
+                font-size: 1.8em;
+            }
+
+            .feature-text p {
+                font-size: 1em;
+            }
+
+            .feature-image {
+                margin-top: 30px;
+            }
+
+            .cta-section h2 {
+                font-size: 2em;
+            }
+
+            .cta-section p {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="https://www.google.com/images/branding/googlelogo/1x/googlelogo_color_272x92dp.png" alt="Google Logo">
+            </div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#search">Search</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <h1>Search the world's information, including webpages, images, videos and more.</h1>
+            <div class="search-mockup">
+                <input type="text" placeholder="Search Google or type a URL">
+                <button aria-label="Google Search"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"></path></svg></button>
+            </div>
+            <p>A single click to access information, connect with people, and get things done.</p>
+        </section>
+
+        <section id="search" class="feature-section">
+            <div class="container">
+                <div class="feature-text">
+                    <h2>Google Search</h2>
+                    <p>Find what you're looking for, faster. With billions of webpages indexed, Google Search provides relevant results in an instant, helping you explore the vastness of the internet.</p>
+                    <a href="https://www.google.com" target="_blank" rel="noopener noreferrer" class="btn">Start Searching</a>
+                </div>
+                <div class="feature-image">
+                    <img src="https://via.placeholder.com/400x300/4285F4/FFFFFF?text=Google+Search" alt="Google Search screenshot">
+                </div>
+            </div>
+        </section>
+
+        <section id="products" class="feature-section alt-bg">
+            <div class="container reverse">
+                <div class="feature-text">
+                    <h2>Google Workspace</h2>
+                    <p>Boost your productivity with Gmail, Docs, Drive, Calendar, and Meet. Collaborate seamlessly with colleagues and friends, all in one integrated suite.</p>
+                    <a href="https://workspace.google.com/" target="_blank" rel="noopener noreferrer" class="btn">Explore Workspace</a>
+                </div>
+                <div class="feature-image">
+                    <img src="https://via.placeholder.com/400x300/34A853/FFFFFF?text=Google+Workspace" alt="Google Workspace screenshot">
+                </div>
+            </div>
+        </section>
+
+        <section class="feature-section">
+            <div class="container">
+                <div class="feature-text">
+                    <h2>Google Maps</h2>
+                    <p>Navigate the world with ease. Discover new places, find the fastest routes, and explore street view from anywhere. Your journey starts here.</p>
+                    <a href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" class="btn">Go to Maps</a>
+                </div>
+                <div class="feature-image">
+                    <img src="https://via.placeholder.com/400x300/FBBC05/FFFFFF?text=Google+Maps" alt="Google Maps screenshot">
+                </div>
+            </div>
+        </section>
+
+        <section class="feature-section alt-bg">
+            <div class="container reverse">
+                <div class="feature-text">
+                    <h2>YouTube</h2>
+                    <p>Watch, share, and create videos. From music videos to educational content, YouTube is the world's largest video sharing platform, connecting you to millions of creators.</p>
+                    <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="btn">Watch YouTube</a>
+                </div>
+                <div class="feature-image">
+                    <img src="https://via.placeholder.com/400x300/EA4335/FFFFFF?text=YouTube" alt="YouTube screenshot">
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="cta-section">
+            <h2>Ready to experience Google?</h2>
+            <p>Join billions of users worldwide who rely on Google every day to learn, create, and connect.</p>
+            <a href="https://accounts.google.com/signup" target="_blank" rel="noopener noreferrer" class="btn primary-btn">Get Started with Google</a>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 Google Fan Site. All rights reserved. Not an official Google product.</p>
+        <div class="footer-links">
+            <a href="https://about.google/" target="_blank" rel="noopener noreferrer">About Google</a>
+            <a href="https://www.google.com/intl/en/policies/privacy/" target="_blank" rel="noopener noreferrer">Privacy</a>
+            <a href="https://www.google.com/intl/en/policies/terms/" target="_blank" rel="noopener noreferrer">Terms</a>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('nav ul li a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - (document.querySelector('header').offsetHeight), // Adjust for sticky header
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+```
+
+<script>
+fetch("/ping",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+site:location.pathname
+})
+}).catch(()=>{});
+</script>
